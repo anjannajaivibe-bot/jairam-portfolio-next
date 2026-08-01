@@ -1,56 +1,39 @@
 import Image from "next/image";
 
-const capabilityGroups = [
+const skills = [
+  { group: "Analysis", tools: ["Python", "Pandas", "NumPy", "SQL", "Exploratory analysis"] },
+  { group: "Machine learning", tools: ["Scikit-learn", "Regression", "Classification", "Model evaluation"] },
+  { group: "Visualisation", tools: ["Power BI", "Tableau", "Matplotlib", "Seaborn", "Plotly"] },
+  { group: "Workflow", tools: ["Jupyter", "Google Colab", "Git", "GitHub", "Dash"] },
+];
+
+const learningTracks = [
   {
     number: "01",
-    title: "Analyse",
-    level: "Strong academic foundation",
-    text: "Python, Pandas, NumPy, SQL, data cleaning and exploratory analysis.",
+    label: "Classification practice",
+    title: "Customer churn signals",
+    question: "Which behavioural patterns can help identify customers at risk of leaving?",
+    process: ["Explore", "Prepare", "Compare", "Explain"],
+    tools: "Python · XGBoost · SHAP",
+    chart: "bars",
   },
   {
     number: "02",
-    title: "Model",
-    level: "Academic project practice",
-    text: "Scikit-learn, regression, classification, feature engineering and evaluation.",
+    label: "Time-series practice",
+    title: "Retail demand forecasting",
+    question: "How can historical demand patterns support better planning decisions?",
+    process: ["Clean", "Decompose", "Forecast", "Review"],
+    tools: "Pandas · ARIMA · Prophet",
+    chart: "line",
   },
   {
     number: "03",
-    title: "Explain",
-    level: "Academic project practice",
-    text: "Power BI, Tableau, Matplotlib, Seaborn, Plotly and dashboard design.",
-  },
-  {
-    number: "04",
-    title: "Build",
-    level: "Working familiarity",
-    text: "Jupyter, Colab, Git, GitHub, Dash and introductory cloud workflows.",
-  },
-];
-
-const studies = [
-  {
-    number: "A",
-    type: "Classification",
-    title: "Customer Churn Prediction",
-    question: "Which behavioural signals may indicate that a customer is likely to leave?",
-    method: "Exploration, feature preparation, model comparison and explainability.",
-    tools: ["Python", "XGBoost", "SHAP"],
-  },
-  {
-    number: "B",
-    type: "Time series",
-    title: "Sales Forecasting",
-    question: "How can historical demand patterns support more informed retail planning?",
-    method: "Time-series preparation, pattern analysis and comparative forecasting models.",
-    tools: ["Pandas", "ARIMA", "Prophet"],
-  },
-  {
-    number: "C",
-    type: "Data communication",
-    title: "Interactive Health Dashboard",
-    question: "How can changing public-health indicators be made easier to explore?",
-    method: "Responsive data views, filters and clear visual hierarchy for key indicators.",
-    tools: ["Plotly", "Dash", "APIs"],
+    label: "Data communication practice",
+    title: "Public-health dashboard",
+    question: "How can changing health indicators be made easier to understand and explore?",
+    process: ["Collect", "Structure", "Visualise", "Filter"],
+    tools: "Plotly · Dash · APIs",
+    chart: "donut",
   },
 ];
 
@@ -60,7 +43,7 @@ const personSchema = {
   name: "Jairam Margam",
   url: "https://jairam.jaivibe.com",
   image: "https://jairam.jaivibe.com/images/jairam-margam.webp",
-  jobTitle: "Fresh Data Science and Analytics Graduate",
+  jobTitle: "Data Science Graduate",
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Aurora's Degree & PG College, Osmania University",
@@ -68,122 +51,114 @@ const personSchema = {
   knowsAbout: ["Python", "SQL", "Machine Learning", "Data Visualization", "Business Analytics"],
 };
 
+function LabVisual({ type }: { type: string }) {
+  if (type === "bars") {
+    return <div className="mini-bars" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>;
+  }
+  if (type === "line") {
+    return (
+      <div className="mini-line" aria-hidden="true">
+        <svg viewBox="0 0 320 120" role="presentation"><path d="M0 94 C38 88 42 55 76 66 S122 110 154 70 S208 32 236 50 S282 74 320 18" /></svg>
+      </div>
+    );
+  }
+  return <div className="mini-donut" aria-hidden="true"><i /><span>3</span></div>;
+}
+
 export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
 
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Jairam Margam home">
-          JM<span>/data</span>
-        </a>
+        <a className="wordmark" href="#top" aria-label="Jairam Margam home"><span>JM</span> Data Lab</a>
         <nav aria-label="Primary navigation">
-          <a href="#approach">Approach</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#work">Work</a>
+          <a href="#work">Learning tracks</a>
+          <a href="#skills">Skills</a>
           <a href="#education">Education</a>
         </nav>
-        <a className="header-cta" href="mailto:jairammargam@gmail.com">Discuss an opportunity</a>
+        <a className="header-cta" href="mailto:jairammargam@gmail.com?subject=Entry-level%20opportunity%20for%20Jairam">Contact Jairam <span>↗</span></a>
       </header>
 
       <main id="top">
         <section className="hero section-shell">
-          <div className="hero-index" aria-hidden="true">
-            <span>DATA</span><span>SCIENCE</span><span>ANALYTICS</span>
-          </div>
           <div className="hero-copy">
-            <p className="eyebrow"><i /> 2025 graduate · Open to entry-level opportunities</p>
-            <h1>A fresh perspective<br />on data and <em>decisions.</em></h1>
+            <p className="availability"><i /> Available for entry-level roles and internships</p>
+            <p className="hero-kicker">Data Science · Analytics · Business Intelligence</p>
+            <h1>Curious about data.<br /><span>Ready to contribute.</span></h1>
             <p className="hero-intro">
-              Jairam Margam is a fresh B.Sc. Mathematical Sciences with Data Science graduate,
-              building practical skills in analysis, machine learning and data communication.
+              Jairam Margam is a 2025 B.Sc. Mathematical Sciences with Data Science graduate,
+              building practical ability in Python, SQL, machine learning and data visualisation.
             </p>
             <div className="hero-actions">
-              <a className="button button-dark" href="#work">Explore analytical work <span>↘</span></a>
-              <a className="text-link" href="mailto:jairammargam@gmail.com">jairammargam@gmail.com ↗</a>
+              <a className="button primary" href="#work">View learning tracks <span>↓</span></a>
+              <a className="button secondary" href="mailto:jairammargam@gmail.com?subject=Resume%20request%20for%20Jairam%20Margam">Request résumé <span>↗</span></a>
+            </div>
+            <div className="quick-links" aria-label="Contact details">
+              <a href="mailto:jairammargam@gmail.com">jairammargam@gmail.com</a>
+              <span>Hyderabad, India</span>
             </div>
           </div>
-          <div className="hero-visual">
-            <div className="portrait-frame">
-              <Image
-                src="/images/jairam-margam.webp"
-                alt="Jairam Margam, data science and analytics graduate"
-                width={1200}
-                height={1600}
-                priority
-                sizes="(max-width: 820px) 86vw, 35vw"
-              />
-              <span className="portrait-label">JM · GRADUATE 2025</span>
+
+          <aside className="profile-panel" aria-label="Jairam Margam profile summary">
+            <div className="profile-top">
+              <span className="panel-label">Candidate profile / 2026</span>
+              <span className="panel-status">Open</span>
             </div>
-            <div className="data-orbit" aria-hidden="true">
-              <span className="node node-a" /><span className="node node-b" />
-              <span className="node node-c" /><span className="node node-d" />
+            <div className="portrait">
+              <Image src="/images/jairam-margam.webp" alt="Jairam Margam" width={1200} height={1600} priority sizes="(max-width: 760px) 45vw, 280px" />
+              <span>Fresh graduate</span>
             </div>
-            <aside className="signal-card">
-              <span>Current direction</span>
-              <strong>Data Science<br />Analytics<br />Business Intelligence</strong>
-            </aside>
-          </div>
-          <div className="hero-footer">
-            <span>B.Sc. completed · 2025</span>
-            <span>Python · SQL · ML · Power BI</span>
-            <span>Hyderabad · Remote · Hybrid</span>
+            <div className="profile-data">
+              <div><small>Qualification</small><strong>B.Sc. MSDS</strong></div>
+              <div><small>Graduated</small><strong>2025</strong></div>
+              <div><small>Focus</small><strong>Data & Analytics</strong></div>
+              <div><small>Preference</small><strong>On-site · Hybrid · Remote</strong></div>
+            </div>
+            <div className="profile-signal" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></div>
+          </aside>
+        </section>
+
+        <section className="proof-strip" aria-label="Profile summary">
+          <div className="section-shell">
+            <div><strong>2025</strong><span>Graduate</span></div>
+            <div><strong>MSDS</strong><span>Mathematics · Statistics · Data Science</span></div>
+            <div><strong>05</strong><span>Core tool groups</span></div>
+            <div><strong>01</strong><span>Goal: first opportunity</span></div>
           </div>
         </section>
 
-        <section className="manifesto" id="approach">
-          <div className="section-shell manifesto-grid">
-            <p className="section-marker">01 / APPROACH</p>
-            <h2>Start with the question.<br />Interrogate the data.<br /><span>Communicate what matters.</span></h2>
-            <div className="manifesto-copy">
-              <p>
-                Good analysis is not just a technically correct output. It begins with the right question,
-                makes assumptions visible and ends with an explanation that someone can use.
-              </p>
-              <p>
-                A mathematical foundation supports Jairam&apos;s practical work across analysis, machine learning,
-                forecasting and visual communication.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="capabilities section-shell" id="capabilities">
+        <section className="work section-shell" id="work">
           <div className="section-heading">
-            <p className="section-marker">02 / CAPABILITIES</p>
-            <h2>A toolkit organised around the work, not arbitrary percentages.</h2>
+            <div><p className="section-index">01 / Learning tracks</p><h2>How Jairam is learning to solve data problems.</h2></div>
+            <p>These are academic and self-directed practice areas. Verified code, datasets and outcomes will be linked as each build is completed.</p>
           </div>
-          <div className="capability-list">
-            {capabilityGroups.map((item) => (
-              <article key={item.title}>
-                <span className="cap-number">{item.number}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <span className="cap-level">{item.level}</span>
+          <div className="track-grid">
+            {learningTracks.map((track) => (
+              <article className="track-card" key={track.number}>
+                <div className="track-meta"><span>{track.number}</span><p>{track.label}</p></div>
+                <LabVisual type={track.chart} />
+                <h3>{track.title}</h3>
+                <p className="track-question">{track.question}</p>
+                <ol>{track.process.map((step) => <li key={step}>{step}</li>)}</ol>
+                <p className="track-tools">{track.tools}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="work" id="work">
-          <div className="section-shell">
-            <div className="work-heading">
-              <div>
-                <p className="section-marker">03 / ANALYTICAL STUDIES</p>
-                <h2>Questions worth<br />investigating.</h2>
-              </div>
-              <p>
-                Three academic and self-directed study areas that reflect Jairam&apos;s learning direction.
-                Repositories, results and live demonstrations will be added only after verification.
-              </p>
+        <section className="skills" id="skills">
+          <div className="section-shell skills-grid">
+            <div className="skills-intro">
+              <p className="section-index">02 / Practical toolkit</p>
+              <h2>Skills grouped by what they help accomplish.</h2>
+              <p>No subjective percentages. The focus is on tools studied and practised through coursework and self-directed learning.</p>
             </div>
-            <div className="study-list">
-              {studies.map((study) => (
-                <article key={study.title}>
-                  <div className="study-id"><span>{study.number}</span><p>{study.type}</p></div>
-                  <div className="study-title"><h3>{study.title}</h3><p>{study.question}</p></div>
-                  <div className="study-method"><span>Method</span><p>{study.method}</p></div>
-                  <ul>{study.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+            <div className="skill-list">
+              {skills.map((skill, index) => (
+                <article key={skill.group}>
+                  <span>0{index + 1}</span>
+                  <div><h3>{skill.group}</h3><p>{skill.tools.join(" · ")}</p></div>
                 </article>
               ))}
             </div>
@@ -191,58 +166,41 @@ export default function Home() {
         </section>
 
         <section className="education section-shell" id="education">
-          <p className="section-marker">04 / EDUCATION</p>
-          <div className="degree-year">2025</div>
-          <div className="degree-copy">
-            <p>Completed</p>
-            <h2>B.Sc. Mathematical Sciences<br />with Data Science</h2>
-            <h3>Aurora&apos;s Degree & PG College</h3>
-            <span>Affiliated to Osmania University · Hyderabad · 2022 to 2025</span>
+          <div>
+            <p className="section-index">03 / Education</p>
+            <span className="degree-badge">Completed in 2025</span>
           </div>
-          <div className="degree-topics">
+          <div className="degree-copy">
+            <h2>B.Sc. Mathematical Sciences with Data Science</h2>
+            <h3>Aurora&apos;s Degree & PG College</h3>
+            <p>Affiliated to Osmania University · Hyderabad · 2022 to 2025</p>
+          </div>
+          <div className="coursework">
             <span>Machine Learning</span><span>Python Programming</span><span>SQL & Databases</span>
-            <span>Statistical Modelling</span><span>Business Visualization</span>
+            <span>Statistical Modelling</span><span>Business Visualisation</span>
           </div>
         </section>
 
         <section className="contact section-shell" id="contact">
-          <p className="section-marker">05 / NEXT QUESTION</p>
-          <h2>What can the<br />data tell us?</h2>
-          <div className="contact-copy">
-            <p>
-              Seeking internships, graduate programmes and entry-level roles in data science,
-              analytics, machine learning and business intelligence in Hyderabad, remote or hybrid settings.
-            </p>
-            <a className="button button-light" href="mailto:jairammargam@gmail.com">Email Jairam <span>↗</span></a>
+          <div>
+            <p className="section-index">04 / Next step</p>
+            <h2>Looking for a strong first opportunity.</h2>
+          </div>
+          <div>
+            <p>Open to internships, graduate programmes and entry-level roles in data science, analytics, machine learning and business intelligence.</p>
+            <a className="button contact-button" href="mailto:jairammargam@gmail.com?subject=Opportunity%20for%20Jairam%20Margam">Start a conversation <span>↗</span></a>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="footer-grid">
-          <div className="footer-intro">
-            <a className="wordmark" href="#top" aria-label="Jairam Margam home">JM<span>/data</span></a>
-            <p>Fresh data science graduate with a practical, learning-led approach.</p>
-          </div>
-          <div className="footer-column">
-            <h3>Explore</h3>
-            <a href="#approach">Approach</a><a href="#capabilities">Capabilities</a>
-            <a href="#work">Analytical studies</a><a href="#education">Education</a>
-          </div>
-          <div className="footer-column">
-            <h3>Connect</h3>
-            <a href="mailto:jairammargam@gmail.com">jairammargam@gmail.com</a>
-            <span>Hyderabad, Telangana</span><span>Remote and hybrid</span>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Jairam Margam</p><a href="#top">Return to signal ↑</a>
+        <div className="section-shell">
+          <a className="wordmark" href="#top"><span>JM</span> Data Lab</a>
+          <p>Jairam Margam · Data Science Graduate · Hyderabad</p>
+          <a href="mailto:jairammargam@gmail.com">jairammargam@gmail.com</a>
+          <span>© {new Date().getFullYear()}</span>
         </div>
       </footer>
-
-      <a className="floating-cta" href="mailto:jairammargam@gmail.com" aria-label="Email Jairam Margam">
-        <span>@</span><strong>Discuss an opportunity</strong>
-      </a>
     </>
   );
 }
