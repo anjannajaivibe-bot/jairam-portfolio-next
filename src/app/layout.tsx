@@ -12,12 +12,12 @@ export const metadata: Metadata = {
     template: "%s | Jairam Margam",
   },
   description:
-    "Portfolio of Jairam Margam, a Mathematical Sciences with Data Science graduate skilled in Python, SQL, machine learning and data visualization.",
+    "Jairam Margam is a fresh 2025 B.Sc. Mathematical Sciences with Data Science graduate seeking entry-level opportunities in data science and analytics.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Jairam Margam | Data Science & Analytics Portfolio",
     description:
-      "Projects, skills and education across data science, machine learning and business analytics.",
+      "Portfolio of a fresh 2025 data science graduate, featuring academic studies, practical capabilities and education.",
     url: "/",
     siteName: "Jairam Margam Portfolio",
     images: [
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jairam Margam | Data Science Portfolio",
-    description: "Python, SQL, machine learning and data visualization.",
+    title: "Jairam Margam | Data Science & Analytics Portfolio",
+    description: "Fresh 2025 data science graduate skilled in Python, SQL, analytics and data visualization.",
     images: ["/images/jairam-margam.webp"],
   },
   robots: { index: true, follow: true },
