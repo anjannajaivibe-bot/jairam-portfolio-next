@@ -1,23 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jairam.jaivibe.com"),
   title: {
-    default: "Jairam Margam | Data Science & Analytics Portfolio",
+    default: "Jairam Margam | Data Science Graduate & Analytics Portfolio",
     template: "%s | Jairam Margam",
   },
   description:
-    "Jairam Margam is a fresh 2025 B.Sc. Mathematical Sciences with Data Science graduate seeking entry-level opportunities in data science and analytics.",
+    "Jairam Margam is a 2025 B.Sc. Mathematical Sciences with Data Science graduate seeking entry-level opportunities in data science, analytics and business intelligence.",
+  keywords: [
+    "Jairam Margam",
+    "data science graduate Hyderabad",
+    "entry level data analyst",
+    "Python SQL machine learning",
+    "business intelligence graduate",
+    "data analytics portfolio",
+  ],
+  authors: [{ name: "Jairam Margam", url: "/" }],
+  creator: "Jairam Margam",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Jairam Margam | Data Science & Analytics Portfolio",
+    title: "Jairam Margam | Data Science Graduate & Analytics Portfolio",
     description:
-      "Portfolio of a fresh 2025 data science graduate, featuring academic studies, practical capabilities and education.",
+      "A 2025 data science graduate building practical capability in Python, SQL, machine learning and data visualisation.",
     url: "/",
     siteName: "Jairam Margam Portfolio",
     images: [
@@ -25,7 +35,7 @@ export const metadata: Metadata = {
         url: "/images/jairam-margam.webp",
         width: 1200,
         height: 1600,
-        alt: "Jairam Margam",
+        alt: "Jairam Margam, Data Science Graduate",
       },
     ],
     locale: "en_IN",
@@ -33,18 +43,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jairam Margam | Data Science & Analytics Portfolio",
-    description: "Fresh 2025 data science graduate skilled in Python, SQL, analytics and data visualization.",
+    title: "Jairam Margam | Data Science Graduate",
+    description: "Python, SQL, machine learning, analytics and data visualisation portfolio.",
     images: ["/images/jairam-margam.webp"],
   },
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${mono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>{children}</body>
     </html>
   );
