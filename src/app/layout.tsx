@@ -4,9 +4,10 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
+const SITE_URL = "https://jairam.jaivibe.com";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jairam.jaivibe.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Jairam Margam | Data Science Graduate & Analytics Portfolio",
     template: "%s | Jairam Margam",
@@ -51,9 +52,57 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: "Jairam Margam",
+        url: SITE_URL,
+        image: `${SITE_URL}/images/jairam-margam.webp`,
+        jobTitle: "Data Science Graduate",
+        description:
+          "Data science graduate with practical skills in Python, SQL, machine learning, analytics and data visualisation.",
+        knowsAbout: [
+          "Data science",
+          "Data analytics",
+          "Python",
+          "SQL",
+          "Machine learning",
+          "Business intelligence",
+          "Data visualisation",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: "Jairam Margam Portfolio",
+        publisher: { "@id": `${SITE_URL}/#person` },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/#profilepage`,
+        url: SITE_URL,
+        name: "Jairam Margam Data Science Portfolio",
+        mainEntity: { "@id": `${SITE_URL}/#person` },
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        inLanguage: "en-IN",
+      },
+    ],
+  };
+
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
