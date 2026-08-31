@@ -24,7 +24,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Jairam Margam", url: "/" }],
   creator: "Jairam Margam",
+  publisher: "Jairam Margam",
   alternates: { canonical: "/" },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: "Jairam Margam | Data Science Graduate & Analytics Portfolio",
     description:
@@ -52,18 +54,33 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const personId = `${SITE_URL}/#person`;
+  const websiteId = `${SITE_URL}/#website`;
+  const profilePageId = `${SITE_URL}/#profilepage`;
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
+        "@id": personId,
         name: "Jairam Margam",
         url: SITE_URL,
-        image: `${SITE_URL}/images/jairam-margam.webp`,
+        image: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/images/jairam-margam.webp`,
+        },
         jobTitle: "Data Science Graduate",
         description:
-          "Data science graduate with practical skills in Python, SQL, machine learning, analytics and data visualisation.",
+          "2025 B.Sc. Mathematical Sciences with Data Science graduate with practical skills in Python, SQL, machine learning, analytics and data visualisation.",
+        email: "mailto:jairammargam@gmail.com",
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "Aurora's Degree & PG College",
+          parentOrganization: {
+            "@type": "CollegeOrUniversity",
+            name: "Osmania University",
+          },
+        },
         knowsAbout: [
           "Data science",
           "Data analytics",
@@ -72,23 +89,37 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           "Machine learning",
           "Business intelligence",
           "Data visualisation",
+          "Pandas",
+          "NumPy",
+          "Scikit-learn",
+          "Power BI",
+          "Tableau",
+          "Statistical modelling",
         ],
+        seeks: {
+          "@type": "Demand",
+          name: "Entry-level data science, analytics, machine learning and business intelligence opportunities",
+        },
       },
       {
         "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
+        "@id": websiteId,
         url: SITE_URL,
         name: "Jairam Margam Portfolio",
-        publisher: { "@id": `${SITE_URL}/#person` },
+        description: "Professional portfolio of Jairam Margam covering data science, analytics, machine learning and business intelligence skills and learning projects.",
+        publisher: { "@id": personId },
+        about: { "@id": personId },
         inLanguage: "en-IN",
       },
       {
         "@type": "ProfilePage",
-        "@id": `${SITE_URL}/#profilepage`,
+        "@id": profilePageId,
         url: SITE_URL,
         name: "Jairam Margam Data Science Portfolio",
-        mainEntity: { "@id": `${SITE_URL}/#person` },
-        isPartOf: { "@id": `${SITE_URL}/#website` },
+        description: "Profile page for Jairam Margam, a 2025 data science graduate seeking entry-level opportunities.",
+        mainEntity: { "@id": personId },
+        about: { "@id": personId },
+        isPartOf: { "@id": websiteId },
         inLanguage: "en-IN",
       },
     ],
@@ -99,7 +130,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
         />
         {children}
       </body>
