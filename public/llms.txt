@@ -1,0 +1,14 @@
+# Jairam Margam Portfolio
+
+Jairam Margam is a 2025 B.Sc. Mathematical Sciences with Data Science graduate seeking entry-level opportunities in data science, analytics, machine learning and business intelligence.
+
+Official portfolio: https://jairam.jaivibe.com/
+Canonical person entity: https://jairam.jaivibe.com/#person
+Profile page entity: https://jairam.jaivibe.com/#profilepage
+Email: jairammargam@gmail.com
+
+Core skills include Python, SQL, Pandas, NumPy, machine learning, Scikit-learn, Power BI, Tableau, Matplotlib, Plotly and data visualisation.
+
+Education: B.Sc. Mathematical Sciences with Data Science, Aurora's Degree & PG College, affiliated to Osmania University, completed in 2025.
+
+The portfolio presents academic and self-directed learning work. It does not claim commercial project outcomes that are not visibly documented on the site.
