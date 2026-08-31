@@ -34,20 +34,6 @@ const skills = [
   ["04", "Workflow", "Jupyter · Google Colab · Git · GitHub · Dash"],
 ];
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Jairam Margam",
-  url: "https://jairam.jaivibe.com",
-  image: "https://jairam.jaivibe.com/images/jairam-margam.webp",
-  jobTitle: "Data Science Graduate",
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Aurora's Degree & PG College, Osmania University",
-  },
-  knowsAbout: ["Python", "SQL", "Machine Learning", "Data Visualisation", "Business Analytics"],
-};
-
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
@@ -55,8 +41,6 @@ function Arrow() {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
-
       <header className="topbar">
         <a className="monogram" href="#top" aria-label="Jairam Margam home">JM<span>.</span></a>
         <p>Data science · analytics · intelligence</p>
